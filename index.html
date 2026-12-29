@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pendaftaran Siswa Baru (PPDB) — Yayasan Al-Ishlah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">AI</div>
+        <div class="brand-text">
+          <h1>Yayasan Al-Ishlah</h1>
+          <span>Penerimaan Peserta Didik Baru (PPDB) Online</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Menu Utama Pendaftaran">
+        <span class="conn-badge" id="connBadge" title="Status jaringan perangkat">
+          <span class="conn-dot"></span>
+          <span id="connLabel">Online</span>
+        </span>
+        <button type="button" class="nav-tab active" data-target="menu-kegiatan">
+          <span>📚</span> Kegiatan Sekolah
+        </button>
+        <button type="button" class="nav-tab" data-target="menu-brosur">
+          <span>📄</span> Brosur
+        </button>
+        <button type="button" class="nav-tab" data-target="menu-formulir">
+          <span>📝</span> Formulir Pendaftaran
+        </button>
+        <a href="dashboard.html" class="nav-link-admin" title="Buka Dashboard Panitia">
+          <span>📊</span> Dashboard Panitia
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-banner no-print">
+      <div>
+        <span class="hero-badge">TAHUN AJARAN 2026 / 2027 • ONLINE &amp; OFFLINE SIAP</span>
+        <h2>Selamat Datang di Portal PPDB Yayasan Al-Ishlah</h2>
+        <p>
+          Mencetak generasi Qur’ani, berakhlak mulia, dan unggul dalam prestasi akademik untuk jenjang
+          <strong>TK, SD, SMP (Boarding &amp; Full Day School), SMA, dan Madrasah Aliyah</strong>.
+        </p>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-gold" id="heroBtnDaftar">Isi Formulir Sekarang →</button>
+        <button type="button" class="btn btn-outline" id="heroBtnBrosur">Lihat Brosur</button>
+      </div>
+    </section>
+
+    <!-- MENU 1: KEGIATAN SEKOLAH -->
+    <section id="menu-kegiatan" class="menu-section active">
+      <div class="section-header">
+        <div>
+          <h3>Kegiatan Setiap Jenjang Sekolah</h3>
+          <p>Kenali program unggulan, pembiasaan harian, dan ekstrakurikuler di masing-masing unit pendidikan Al-Ishlah.</p>
+        </div>
+      </div>
+
+      <div class="pill-group" id="kegiatanFilters"></div>
+      <div class="grid-3" id="kegiatanGrid"></div>
+    </section>
+
+    <!-- MENU 2: BROSUR -->
+    <section id="menu-brosur" class="menu-section">
+      <div class="section-header no-print">
+        <div>
+          <h3>Brosur Resmi PPDB Yayasan Al-Ishlah</h3>
+          <p>Informasi lengkap program pendidikan, fasilitas, syarat pendaftaran, dan estimasi biaya per jenjang.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline" onclick="window.print()">🖨️ Cetak / Simpan PDF Brosur</button>
+          <button type="button" class="btn btn-primary" id="brosurBtnDaftar">📝 Daftar Online</button>
+        </div>
+      </div>
+
+      <div class="brochure-sheet">
+        <div class="brochure-top">
+          <div>
+            <span class="hero-badge" style="margin-bottom:6px;">BROSUR DIGITAL • TA 2026/2027</span>
+            <h2 style="font-size:1.55rem;">YAYASAN PENDIDIKAN ISLAM AL-ISHLAH</h2>
+            <p style="color:#d1e7dd; font-size:0.92rem;">TK • SD • SMP Boarding School • SMP Full Day School • SMA • Madrasah Aliyah</p>
+          </div>
+          <div style="text-align:right; font-size:0.86rem; color:#f9e28b;">
+            <div><strong>Sekretariat PPDB:</strong></div>
+            <div>Senin–Sabtu, 08.00–15.00 WIB</div>
+            <div>WhatsApp Panitia: 0812-0000-2026</div>
+          </div>
+        </div>
+
+        <div class="brochure-body">
+          <div class="grid-2" style="margin-bottom:24px;">
+            <div class="card" style="background:#f9fbf9;">
+              <h4 style="color:var(--emerald-900); margin-bottom:10px;">🗓️ Alur &amp; Jadwal Pendaftaran</h4>
+              <ul class="activity-list">
+                <li><strong>Gelombang 1:</strong> 1 Desember – 28 Februari (Potongan Uang Pangkal 15%)</li>
+                <li><strong>Gelombang 2:</strong> 1 Maret – 31 Mei (Reguler)</li>
+                <li><strong>Observasi / Tes Masuk:</strong> Setiap Sabtu pekan ke-2 &amp; ke-4</li>
+                <li><strong>Pengumuman &amp; Daftar Ulang:</strong> Maksimal 7 hari setelah tes</li>
+              </ul>
+            </div>
+            <div class="card" style="background:#f9fbf9;">
+              <h4 style="color:var(--emerald-900); margin-bottom:10px;">📋 Persyaratan Berkas (Upload di Formulir)</h4>
+              <ul class="activity-list">
+                <li>Mengisi Formulir Pendaftaran Online di portal ini</li>
+                <li>Scan/Foto Kartu Keluarga (KK)</li>
+                <li>Scan/Foto Akta Kelahiran</li>
+                <li>Pas foto berwarna terbaru ukuran 3×4 latar merah</li>
+              </ul>
+            </div>
+          </div>
+
+          <h4 style="color:var(--emerald-900); margin-bottom:8px;">🏫 Ringkasan Program, Fasilitas &amp; Biaya Setiap Jenjang</h4>
+          <div class="table-wrap">
+            <table class="info-table">
+              <thead>
+                <tr>
+                  <th>Jenjang Sekolah</th>
+                  <th>Sistem &amp; Waktu Belajar</th>
+                  <th>Fasilitas Utama</th>
+                  <th>Estimasi Biaya</th>
+                </tr>
+              </thead>
+              <tbody id="brochureTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU 3: FORMULIR PENDAFTARAN -->
+    <section id="menu-formulir" class="menu-section">
+      <div class="section-header">
+        <div>
+          <h3>Formulir Pendaftaran Calon Siswa Baru</h3>
+          <p>Pilih jenjang sekolah tujuan dan lengkapi data calon siswa, orang tua/wali, serta unggah berkas persyaratan.</p>
+        </div>
+        <span id="draftStatusBadge" style="font-size:0.8rem; color:var(--emerald-800); font-weight:600;">💾 Auto-save aktif</span>
+      </div>
+
+      <form id="ppdbForm" class="card" novalidate>
+        <div class="form-section-title">1. Pilih Jenjang Sekolah Tujuan <span class="req">*</span></div>
+        <div class="school-selector-grid" id="schoolSelectorGrid"></div>
+
+        <div class="form-section-title">2. Data Calon Siswa</div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="namaLengkap">Nama Lengkap Calon Siswa <span class="req">*</span></label>
+            <input type="text" id="namaLengkap" class="form-control" placeholder="Sesuai Akta Kelahiran / Ijazah" required />
+          </div>
+
+          <div class="form-group full">
+            <label>Jenis Kelamin <span class="req">*</span></label>
+            <div class="radio-row">
+              <div class="radio-pill">
+                <input type="radio" name="jenisKelamin" id="jkL" value="Laki-laki" required />
+                <label for="jkL">👦 Laki-laki (Putra)</label>
+              </div>
+              <div class="radio-pill">
+                <input type="radio" name="jenisKelamin" id="jkP" value="Perempuan" required />
+                <label for="jkP">👧 Perempuan (Putri)</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="tempatLahir">Tempat Lahir <span class="req">*</span></label>
+            <input type="text" id="tempatLahir" class="form-control" placeholder="Contoh: Bekasi" required />
+          </div>
+
+          <div class="form-group">
+            <label for="tanggalLahir">Tanggal Lahir <span class="req">*</span></label>
+            <input type="date" id="tanggalLahir" class="form-control" required />
+          </div>
+
+          <div class="form-group">
+            <label for="nik">NIK Calon Siswa</label>
+            <input type="text" id="nik" class="form-control" placeholder="16 digit NIK sesuai KK" maxlength="20" />
+          </div>
+
+          <div class="form-group">
+            <label for="nisn">NISN <span style="font-weight:400; color:var(--text-muted);">(Opsional untuk TK)</span></label>
+            <input type="text" id="nisn" class="form-control" placeholder="10 digit NISN (jika ada)" maxlength="15" />
+          </div>
+
+          <div class="form-group">
+            <label for="asalSekolah">Asal Sekolah / PAUD Sebelumnya <span class="req">*</span></label>
+            <input type="text" id="asalSekolah" class="form-control" placeholder="Contoh: TK Islam Al-Ishlah / Belum Sekolah" required />
+          </div>
+
+          <div class="form-group">
+            <label for="anakKe">Anak ke-</label>
+            <input type="number" id="anakKe" class="form-control" min="1" max="20" placeholder="Contoh: 1" />
+          </div>
+
+          <div class="form-group full">
+            <label for="alamat">Alamat Lengkap Domisili <span class="req">*</span></label>
+            <textarea id="alamat" class="form-control" rows="2" placeholder="Jalan, RT/RW, Kelurahan, Kecamatan, Kota/Kabupaten" required></textarea>
+          </div>
+        </div>
+
+        <div class="form-section-title">3. Data Orang Tua / Wali</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="namaAyah">Nama Ayah / Wali <span class="req">*</span></label>
+            <input type="text" id="namaAyah" class="form-control" placeholder="Nama lengkap ayah" required />
+          </div>
+
+          <div class="form-group">
+            <label for="pekerjaanAyah">Pekerjaan Ayah</label>
+            <input type="text" id="pekerjaanAyah" class="form-control" placeholder="Contoh: Wiraswasta / PNS / Karyawan" />
+          </div>
+
+          <div class="form-group">
+            <label for="namaIbu">Nama Ibu <span class="req">*</span></label>
+            <input type="text" id="namaIbu" class="form-control" placeholder="Nama lengkap ibu" required />
+          </div>
+
+          <div class="form-group">
+            <label for="pekerjaanIbu">Pekerjaan Ibu</label>
+            <input type="text" id="pekerjaanIbu" class="form-control" placeholder="Contoh: Ibu Rumah Tangga / Guru" />
+          </div>
+
+          <div class="form-group">
+            <label for="noWa">No. HP / WhatsApp Aktif <span class="req">*</span></label>
+            <input type="tel" id="noWa" class="form-control" placeholder="Contoh: 081234567890" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Orang Tua (Opsional)</label>
+            <input type="email" id="email" class="form-control" placeholder="nama@email.com" />
+          </div>
+        </div>
+
+        <div class="form-section-title">4. Jalur Pendaftaran &amp; Catatan</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="jalur">Jalur Pendaftaran <span class="req">*</span></label>
+            <select id="jalur" class="form-control" required>
+              <option value="Reguler">Jalur Reguler</option>
+              <option value="Prestasi">Jalur Prestasi Akademik / Non-Akademik</option>
+              <option value="Tahfidz">Jalur Tahfidz Al-Qur’an</option>
+              <option value="Yatim & Dhuafa">Jalur Beasiswa Yatim &amp; Dhuafa</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="catatan">Catatan Khusus / Riwayat Kesehatan</label>
+            <input type="text" id="catatan" class="form-control" placeholder="Opsional (misal: alergi makanan, hafalan juz, dll)" />
+          </div>
+        </div>
+
+        <div class="form-section-title">5. Upload Berkas Persyaratan (Standar SPMB)</div>
+        <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;">
+          Unggah foto/scan jelas berformat JPG/PNG/PDF. Gambar akan dikompres otomatis agar ringan saat disimpan offline maupun dikirim ke Google Drive.
+        </p>
+        <div class="upload-grid">
+          <div class="upload-card" id="cardDocKk">
+            <label for="docKk" style="font-weight:700; font-size:0.88rem;">📄 Kartu Keluarga (KK)</label>
+            <div class="upload-preview" id="previewKk">Belum ada file</div>
+            <input type="file" id="docKk" accept="image/*,.pdf" class="form-control" style="padding:6px; font-size:0.8rem;" />
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.75rem; color:var(--text-muted);">
+              <span id="infoKk">Opsional</span>
+              <button type="button" class="btn btn-danger btn-sm hidden" id="clearKk">Hapus</button>
+            </div>
+          </div>
+
+          <div class="upload-card" id="cardDocAkta">
+            <label for="docAkta" style="font-weight:700; font-size:0.88rem;">📜 Akta Kelahiran</label>
+            <div class="upload-preview" id="previewAkta">Belum ada file</div>
+            <input type="file" id="docAkta" accept="image/*,.pdf" class="form-control" style="padding:6px; font-size:0.8rem;" />
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.75rem; color:var(--text-muted);">
+              <span id="infoAkta">Opsional</span>
+              <button type="button" class="btn btn-danger btn-sm hidden" id="clearAkta">Hapus</button>
+            </div>
+          </div>
+
+          <div class="upload-card" id="cardDocFoto">
+            <label for="docFoto" style="font-weight:700; font-size:0.88rem;">🪪 Pas Foto 3×4 Latar Merah</label>
+            <div class="upload-preview" id="previewFoto">Belum ada file</div>
+            <input type="file" id="docFoto" accept="image/*" class="form-control" style="padding:6px; font-size:0.8rem;" />
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.75rem; color:var(--text-muted);">
+              <span id="infoFoto">Tampil di Kartu</span>
+              <button type="button" class="btn btn-danger btn-sm hidden" id="clearFoto">Hapus</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:24px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; padding-top:16px; border-top:1px solid var(--border-color);">
+          <p style="font-size:0.84rem; color:var(--text-muted);">
+            Pastikan data bertanda <span class="req">*</span> sudah diisi dengan benar sebelum mengirim formulir.
+          </p>
+          <div style="display:flex; gap:10px;">
+            <button type="button" class="btn btn-ghost" id="btnResetForm">Reset Formulir</button>
+            <button type="submit" class="btn btn-primary" id="btnSubmitForm">✅ Kirim Pendaftaran</button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Modal Kartu & Bukti Pendaftaran -->
+  <div class="modal-backdrop" id="receiptModal" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+    <div class="modal-card">
+      <div class="modal-header no-print">
+        <h3 id="receiptTitle" style="color:var(--emerald-900);">🎉 Pendaftaran Berhasil!</h3>
+        <button type="button" class="modal-close" id="closeReceiptBtn" aria-label="Tutup">×</button>
+      </div>
+      <div id="receiptContent"></div>
+      <div class="no-print" style="display:flex; justify-content:flex-end; gap:8px; margin-top:18px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">🖨️ Cetak Kartu</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnDownloadJsonReceipt">💾 Unduh Bukti (.json)</button>
+        <a href="dashboard.html" class="btn btn-gold btn-sm">📊 Dashboard Panitia</a>
+        <button type="button" class="btn btn-primary btn-sm" id="doneReceiptBtn">Selesai</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <footer class="site-footer no-print">
+    &copy; 2026 Yayasan Al-Ishlah • Sistem Pendaftaran Siswa Baru Online &amp; Offline (IndexedDB + Cloud Sync)
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/formulir.js"></script>
+</body>
+</html>

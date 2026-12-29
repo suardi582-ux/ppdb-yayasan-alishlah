@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Panitia PPDB — Yayasan Al-Ishlah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">AI</div>
+        <div class="brand-text">
+          <h1>Dashboard Panitia PPDB</h1>
+          <span id="headerPanitiaInfo">Yayasan Al-Ishlah • Pantau Data, Cloud Sync &amp; Unduh Excel</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Navigasi Dashboard Panitia">
+        <span class="conn-badge" id="connBadge" title="Status jaringan perangkat">
+          <span class="conn-dot"></span>
+          <span id="connLabel">Online</span>
+        </span>
+        <a href="index.html" class="nav-tab">
+          <span>📝</span> Ke Page Formulir
+        </a>
+        <button type="button" class="nav-tab hidden" id="btnRefreshData" title="Muat ulang data terbaru">
+          <span>🔄</span> Segarkan
+        </button>
+        <button type="button" class="nav-tab hidden" id="btnManageAccounts" title="Kelola akun &amp; password panitia">
+          <span>🔐</span> Akun
+        </button>
+        <button type="button" class="nav-link-admin hidden" id="btnLogoutPanitia" title="Kunci / Keluar dari Dashboard">
+          <span>🚪</span> Keluar
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- LOCK SCREEN LOGIN PANITIA -->
+    <section id="panitiaLockScreen" class="lock-screen no-print">
+      <div style="text-align:center; margin-bottom:20px;">
+        <div class="brand-logo" style="margin:0 auto 12px; width:56px; height:56px; font-size:1.4rem;">🔐</div>
+        <h2 style="font-size:1.35rem; color:var(--emerald-900); font-weight:800;">Login Dashboard Panitia</h2>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-top:4px;">
+          Masuk untuk memantau pendaftar, sinkronisasi Google Sheets, dan unduh Excel terpisah.
+        </p>
+      </div>
+
+      <form id="loginPanitiaForm" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="form-group">
+          <label for="loginUsername">Username Panitia</label>
+          <input type="text" id="loginUsername" class="form-control" value="panitia" placeholder="Username" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password / PIN</label>
+          <input type="password" id="loginPassword" class="form-control" placeholder="Default: 123456" required />
+        </div>
+        <label style="display:flex; align-items:center; gap:8px; font-size:0.84rem; color:var(--text-muted); cursor:pointer;">
+          <input type="checkbox" id="loginRemember" checked />
+          Ingat sesi login di browser ini
+        </label>
+        <div id="loginError" class="hidden" style="font-size:0.82rem; color:var(--danger); background:var(--danger-bg); padding:8px 12px; border-radius:8px; font-weight:600;">
+          Username atau password tidak sesuai.
+        </div>
+        <button type="submit" class="btn btn-primary" id="btnLoginSubmit" style="width:100%;">Masuk Dashboard Panitia</button>
+      </form>
+
+      <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border-color); font-size:0.78rem; color:var(--text-muted); text-align:center;">
+        Akun default: <code>panitia</code> / PIN: <code>123456</code> (dapat diubah setelah masuk).
+      </div>
+    </section>
+
+    <!-- KONTEN UTAMA DASHBOARD -->
+    <div id="panitiaDashboardContent" class="hidden">
+      <section class="hero-banner no-print">
+        <div>
+          <span class="hero-badge">PANEL MONITORING PANITIA • STANDAR SPMB</span>
+          <h2>Rekapitulasi, Cloud Sync &amp; Export Excel</h2>
+          <p>
+            Pantau data masuk secara real-time, kelola berkas KK/Akta/Foto, sinkronkan ke Google Sheets &amp; Drive, serta unduh file Excel
+            yang <strong>dipisahkan berdasarkan jenis kelamin dan jenjang sekolah</strong>.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-gold" id="btnExportMasterTop">📥 Download Excel Lengkap (Multi-Sheet)</button>
+          <button type="button" class="btn btn-outline" id="btnLoadSample">+ Isi Data Contoh</button>
+        </div>
+      </section>
+
+      <!-- KPI Ringkasan -->
+      <section class="kpi-grid" aria-label="Ringkasan Statistik Pendaftar">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Pendaftar Masuk</div>
+          <div class="kpi-value" id="kpiTotal">0</div>
+          <div class="kpi-sub">Semua jenjang sekolah</div>
+        </div>
+        <div class="kpi-card blue">
+          <div class="kpi-label">Laki-laki (Putra)</div>
+          <div class="kpi-value" id="kpiPutra">0</div>
+          <div class="kpi-sub" id="kpiPutraPct">0% dari total pendaftar</div>
+        </div>
+        <div class="kpi-card pink">
+          <div class="kpi-label">Perempuan (Putri)</div>
+          <div class="kpi-value" id="kpiPutri">0</div>
+          <div class="kpi-sub" id="kpiPutriPct">0% dari total pendaftar</div>
+        </div>
+        <div class="kpi-card gold">
+          <div class="kpi-label">Menunggu Verifikasi</div>
+          <div class="kpi-value" id="kpiWait">0</div>
+          <div class="kpi-sub" id="kpiVerifiedSub">0 terverifikasi • 0 diterima</div>
+        </div>
+      </section>
+
+      <!-- Panel Cloud Sync Google Sheets & Drive + Generator Link -->
+      <section class="grid-2 no-print" style="margin-bottom:24px;">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <h3 style="font-size:1.08rem; color:var(--emerald-900);">☁️ Koneksi Cloud Google Sheets &amp; Drive</h3>
+            <span class="badge badge-wait" id="syncQueueBadge">Antrean: 0</span>
+          </div>
+          <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:10px;">
+            Tempel URL Web App dari <code>google-apps-script.gs</code> agar data pendaftar &amp; berkas (KK/Akta/Foto) tersimpan ke Google Sheets &amp; Drive lintas perangkat.
+          </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <input type="url" id="webhookUrlInput" class="form-control" style="flex:1; min-width:200px; font-size:0.82rem;" placeholder="https://script.google.com/macros/s/.../exec" />
+            <button type="button" class="btn btn-primary btn-sm" id="btnSaveWebhook">Simpan &amp; Uji</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" id="btnSyncQueue">🔄 Sync Antrean</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnPullCloud">⬇️ Tarik Data Cloud</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnPushAllCloud">⬆️ Kirim Semua ke Cloud</button>
+          </div>
+          <div id="cloudStatusInfo" style="font-size:0.78rem; color:var(--text-muted); margin-top:8px;"></div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:1.08rem; color:var(--emerald-900); margin-bottom:8px;">🔗 Generator Link Formulir Calon Siswa</h3>
+          <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:10px;">
+            Buat tautan langsung ke formulir pendaftaran (dapat diarahkan langsung ke jenjang tertentu) untuk dibagikan ke WhatsApp.
+          </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <select id="shareSchoolSelect" class="form-control" style="flex:1; min-width:160px; font-size:0.84rem;">
+              <option value="">Semua Pilihan Jenjang</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" id="btnCopyShareLink">📋 Salin Link</button>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm" id="btnWaShareLink">💬 Bagikan WA</a>
+          </div>
+          <input type="text" id="shareUrlPreview" class="form-control" readonly style="font-size:0.78rem; background:#f8faf8;" />
+        </div>
+      </section>
+
+      <!-- Panel Download Excel Terpisah per Sekolah & Jenis Kelamin -->
+      <section class="excel-panel no-print">
+        <div class="section-header" style="margin-bottom:12px;">
+          <div>
+            <h3>📊 Pusat Download Excel (Pisah Jenis Kelamin &amp; Sekolah)</h3>
+            <p>Pilih unduhan gabungan multi-sheet atau file Excel terpisah khusus Laki-laki / Perempuan per sekolah.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" id="btnExportAllSplit">
+              📥 Semua (1 File Multi-Sheet)
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnExportOnlyPutra">
+              👦 Khusus Laki-laki (Per Sekolah)
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnExportOnlyPutri">
+              👧 Khusus Perempuan (Per Sekolah)
+            </button>
+          </div>
+        </div>
+
+        <div style="font-size:0.82rem; color:var(--text-muted); background:#ffffff; border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:10px 12px;">
+          <strong>ℹ️ Format Pemisahan:</strong>
+          Tombol <em>Semua (1 File Multi-Sheet)</em> menghasilkan file <code>.xlsx</code> berisi sheet
+          <strong>Rekapitulasi</strong>, <strong>Semua Pendaftar</strong>, serta <strong>12 sheet terpisah</strong>
+          (Laki-laki &amp; Perempuan untuk setiap jenjang: TK, SD, SMP Boarding, SMP FullDay, SMA, dan MA).
+          Anda juga bisa mengunduh file per sekolah di bawah ini:
+        </div>
+
+        <div class="excel-matrix" id="excelMatrix"></div>
+      </section>
+
+      <!-- Rekap Jumlah Per Sekolah -->
+      <section class="card" style="margin-bottom:24px;">
+        <div class="section-header" style="margin-bottom:12px;">
+          <div>
+            <h3>📈 Rekapitulasi Pendaftar per Jenjang &amp; Jenis Kelamin</h3>
+            <p>Ringkasan jumlah calon siswa yang masuk pada setiap pilihan formulir sekolah.</p>
+          </div>
+          <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-ghost btn-sm" id="btnBackupJson">💾 Backup JSON</button>
+            <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
+              📂 Restore JSON
+              <input type="file" id="inputRestoreJson" accept=".json" style="display:none;" />
+            </label>
+            <button type="button" class="btn btn-danger btn-sm" id="btnClearAll">🗑️ Hapus Semua</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="info-table" id="summaryTable">
+            <thead>
+              <tr>
+                <th>Jenjang Sekolah</th>
+                <th>Laki-laki (Putra)</th>
+                <th>Perempuan (Putri)</th>
+                <th>Total</th>
+                <th>Menunggu</th>
+                <th>Terverifikasi</th>
+                <th>Diterima</th>
+              </tr>
+            </thead>
+            <tbody id="summaryTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tabel Data Pendaftar Masuk -->
+      <section class="card">
+        <div class="section-header" style="margin-bottom:14px;">
+          <div>
+            <h3>🗂️ Daftar Pendaftar Masuk</h3>
+            <p>Pantau, filter, ubah status verifikasi, cek berkas upload, atau lihat detail setiap calon siswa.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm no-print" id="btnExportFiltered">
+            📥 Download Excel Sesuai Filter
+          </button>
+        </div>
+
+        <div class="toolbar no-print">
+          <div class="toolbar-filters">
+            <input type="search" id="searchInput" class="form-control" style="min-width:220px; flex:1;" placeholder="Cari nama, no. pendaftaran, asal sekolah, no. WA..." />
+            <select id="filterSekolah" class="form-control">
+              <option value="ALL">Semua Sekolah</option>
+            </select>
+            <select id="filterGender" class="form-control">
+              <option value="ALL">Semua Jenis Kelamin</option>
+              <option value="Laki-laki">Laki-laki (Putra)</option>
+              <option value="Perempuan">Perempuan (Putri)</option>
+            </select>
+            <select id="filterStatus" class="form-control">
+              <option value="ALL">Semua Status</option>
+              <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
+              <option value="Terverifikasi">Terverifikasi</option>
+              <option value="Diterima">Diterima</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="font-size:0.83rem; color:var(--text-muted); margin-bottom:10px;" id="tableCountInfo">
+          Menampilkan 0 data pendaftar.
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>No. Pendaftaran</th>
+                <th>Nama Calon Siswa</th>
+                <th>Jenis Kelamin</th>
+                <th>Jenjang Sekolah</th>
+                <th>Berkas</th>
+                <th>No. WhatsApp</th>
+                <th>Status Verifikasi</th>
+                <th class="no-print">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="registrantsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal Detail Pendaftar & Berkas -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-card" style="max-width:740px;">
+      <div class="modal-header no-print">
+        <h3 id="detailTitle" style="color:var(--emerald-900);">Detail Data &amp; Berkas Pendaftar</h3>
+        <button type="button" class="modal-close" id="closeDetailBtn" aria-label="Tutup">×</button>
+      </div>
+      <div id="detailContent"></div>
+      <div class="no-print" style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px;">
+        <button type="button" class="btn btn-outline" onclick="window.print()">🖨️ Cetak Data</button>
+        <button type="button" class="btn btn-primary" id="doneDetailBtn">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Kelola Akun & Password Panitia -->
+  <div class="modal-backdrop" id="accountsModal" role="dialog" aria-modal="true" aria-labelledby="accountsTitle">
+    <div class="modal-card" style="max-width:540px;">
+      <div class="modal-header">
+        <h3 id="accountsTitle" style="color:var(--emerald-900);">🔐 Kelola Akun &amp; Password Panitia</h3>
+        <button type="button" class="modal-close" id="closeAccountsBtn" aria-label="Tutup">×</button>
+      </div>
+
+      <div style="border:1px solid var(--border-color); border-radius:var(--radius-sm); overflow:hidden; margin-bottom:16px;">
+        <div style="background:#f4f7f4; padding:8px 12px; font-size:0.82rem; font-weight:700; display:flex; justify-content:space-between; align-items:center;">
+          <span>Daftar Akun Panitia</span>
+          <button type="button" class="btn btn-gold btn-sm" id="btnNewAccount">+ Akun Baru</button>
+        </div>
+        <div id="accountsListBox" style="max-height:190px; overflow-y:auto;"></div>
+      </div>
+
+      <form id="accountForm" style="display:flex; flex-direction:column; gap:10px;">
+        <div class="form-group">
+          <label for="accUsername">Username</label>
+          <input type="text" id="accUsername" class="form-control" placeholder="Misal: panitia2" required />
+        </div>
+        <div class="form-group">
+          <label for="accNama">Nama Lengkap Petugas</label>
+          <input type="text" id="accNama" class="form-control" placeholder="Nama lengkap panitia" required />
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="accRole">Peran</label>
+            <select id="accRole" class="form-control">
+              <option value="Admin">Admin</option>
+              <option value="Panitia">Panitia</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="accPassword">Password (Min. 4 karakter)</label>
+            <input type="password" id="accPassword" class="form-control" minlength="4" placeholder="Password baru" required />
+          </div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
+          <button type="button" class="btn btn-ghost btn-sm" id="cancelAccountsBtn">Tutup</button>
+          <button type="submit" class="btn btn-primary btn-sm">Simpan Akun</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <footer class="site-footer no-print">
+    &copy; 2026 Yayasan Al-Ishlah • Dashboard Panitia PPDB Online (IndexedDB + Cloud Sync + Export Excel)
+  </footer>
+
+  <script src="assets/xlsx.full.min.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
